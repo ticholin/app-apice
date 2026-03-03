@@ -352,6 +352,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         valor = self.consultar_cpfoucnpj.text().strip()
         if not valor:
             show_warning(self, "Aviso", "Informe um CNPJ, CPF ou nome de empresa para consultar.")
+            self.load_courses()
             return
         
         # Limpa formatação para comparação
@@ -384,6 +385,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         
         if not linhas_encontradas_indices:
             show_info(self, "Aviso", "Nenhum curso encontrado com esse CNPJ, CPF ou empresa.")
+            self.load_courses()
             self.consultar_cpfoucnpj.clear()
             return
         
